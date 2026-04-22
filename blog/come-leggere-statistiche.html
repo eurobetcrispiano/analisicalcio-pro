@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Come leggere le statistiche avanzate senza essere un data scientist | AnalisiCalcio.pro</title>
+    <meta name="description" content="xG, PPDA, progressive passes, field tilt: il glossario pratico per orientarsi nel football analytics e usare i dati nelle analisi quotidiane.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } .prose p { margin-bottom: 1.25rem; color: #6b7280; line-height: 1.8; } .prose h2 { font-size: 1.5rem; font-weight: 800; margin-top: 2.5rem; margin-bottom: 1rem; color: #111827; } .prose h3 { font-size: 1.125rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; color: #1d4ed8; }</style>
+</head>
+<body class="bg-gray-50 text-gray-900 leading-relaxed">
+    <nav class="bg-white border-b px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-2xl font-black italic tracking-tighter text-blue-800">ANALISI<span class="text-gray-400">CALCIO</span>.pro</a>
+            <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-500 uppercase">
+                <a href="/dati-h24.html" class="hover:text-blue-700 transition-colors">Dati h24</a>
+                <a href="/modelli-xg.html" class="hover:text-blue-700 transition-colors">Modelli xG</a>
+                <a href="/performance.html" class="hover:text-blue-700 transition-colors">Performance</a>
+                <a href="/blog.html" class="text-blue-700 border-b-2 border-blue-700 pb-1">Blog</a>
+                <a href="https://www.betpron.it" class="bg-blue-700 text-white px-4 py-1.5 rounded-lg hover:bg-blue-800 transition-colors">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-br from-green-800 to-green-600 text-white py-16">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-green-200 text-sm font-bold uppercase mb-3"><a href="/blog.html" class="hover:underline">Blog</a> · Guida · 22 aprile 2026</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Come leggere le statistiche avanzate senza essere un data scientist</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 max-w-3xl py-16 prose">
+
+        <p>Il football analytics è pieno di acronimi e metriche che sembrano ostici a prima vista. In realtà, la maggior parte di questi indicatori segue una logica semplice. Questa guida ti porta da zero a un livello operativo in meno di 10 minuti.</p>
+
+        <h2>Le metriche di base che devi conoscere</h2>
+
+        <h3>xG — Expected Goals</h3>
+        <p>La probabilità cumulata di gol generata dai tiri di una squadra in una partita. Un xG di 2.0 significa che, in media, quella squadra avrebbe dovuto segnare 2 gol con quelle occasioni. È il punto di partenza per qualsiasi analisi.</p>
+
+        <h3>xGA — Expected Goals Against</h3>
+        <p>Lo stesso concetto applicato ai tiri subiti. Una squadra con xGA basso ha una difesa strutturalmente solida, indipendentemente dai gol incassati.</p>
+
+        <h3>npxG — Non-Penalty xG</h3>
+        <p>L'xG depurato dai rigori. I rigori hanno un valore fisso (~0.76 xG) e distorcono il dato complessivo. L'npxG è più rappresentativo della qualità del gioco sviluppato.</p>
+
+        <h2>Le metriche di pressing</h2>
+
+        <h3>PPDA — Passes Allowed Per Defensive Action</h3>
+        <p>Misura l'intensità del pressing: quanti passaggi avversari vengono concessi prima che la squadra effettui un'azione difensiva (tackle, intercetto, fallo). Un PPDA basso (4-6) indica pressing molto aggressivo. Alto (12+) indica pressing basso o bloccato.</p>
+
+        <h3>Field Tilt</h3>
+        <p>La percentuale di azioni offensive totali di entrambe le squadre che avvengono nella metà campo avversaria. Un field tilt del 70% significa che il 70% delle azioni offensive del match è avvenuto nella metà campo della squadra B, indicando un dominio territoriale netto.</p>
+
+        <h2>Le metriche di possesso e costruzione</h2>
+
+        <h3>Progressive Passes</h3>
+        <p>Passaggi che avanzano la palla di almeno 10 metri verso la porta avversaria. Misurano la capacità di una squadra di costruire in modo diretto e verticale, al contrario del possesso "orizzontale" che non crea pericoli.</p>
+
+        <h3>Progressive Carries</h3>
+        <p>Conduzioni palla che avanzano di almeno 10 metri verso la porta. Indica squadre con giocatori capaci di superare le linee avversarie individualmente.</p>
+
+        <h3>Touches in the Box</h3>
+        <p>Numero di tocchi in area avversaria. Più tocchi in area significa maggiore pericolo reale, indipendentemente dal possesso totale.</p>
+
+        <h2>Come usarle insieme: un esempio pratico</h2>
+
+        <p>Supponiamo di analizzare una squadra prima di una partita. Il workflow è questo:</p>
+
+        <h3>Step 1: la qualità reale</h3>
+        <p>Controlla npxG prodotto e npxGA nelle ultime 8 partite. Se npxG > gol segnati, la squadra è in "debito" positivo (attesa rimonta). Se npxGA < gol subiti, la difesa è più solida di quanto dica la classifica.</p>
+
+        <h3>Step 2: il dominio territoriale</h3>
+        <p>Field tilt e progressive passes indicano chi controlla la partita. Una squadra con field tilt alto ma xG basso sta "dominando" senza creare: segnale di attacco sterile.</p>
+
+        <h3>Step 3: l'intensità difensiva</h3>
+        <p>Un PPDA basso indica pressing aggressivo. Incrociato con il dato di stanchezza da calendario, puoi capire se quella squadra riuscirà a sostenere il pressing per 90 minuti o tenderà a calare nella ripresa.</p>
+
+        <h2>Conclusione</h2>
+
+        <p>Non serve essere un data scientist per usare queste metriche. Serve capire cosa misurano e come si relazionano tra loro. Una volta che hai questa struttura di lettura, le statistiche avanzate diventano uno strumento quotidiano e immediato.</p>
+
+        <p>Tutte le metriche descritte in questa guida sono disponibili in tempo reale sulla nostra Dashboard professionale, con aggiornamenti ogni 60 secondi durante le partite live.</p>
+
+        <div class="mt-12 bg-green-50 border border-green-200 rounded-2xl p-8 text-center">
+            <div class="font-bold text-lg mb-2">Tutte queste metriche, live, sulla Dashboard</div>
+            <p class="text-gray-500 mb-4 text-sm">xG, PPDA, progressive passes e molto altro su ogni match dei principali campionati.</p>
+            <a href="https://www.betpron.it" class="inline-block bg-blue-700 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-800 transition-colors">Accedi alla Dashboard →</a>
+        </div>
+    </main>
+
+    <footer class="py-12 bg-gray-900 text-gray-500 text-center text-xs">
+        © 2026 AnalisiCalcio.pro - Divisione Advanced Sports Data Science.
+        <br>Questo sito ha scopo puramente informativo e statistico. Non si offrono servizi di scommesse o gioco d'azzardo.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | AnalisiCalcio.pro</title>
+    <meta name="description" content="Articoli, analisi e approfondimenti sul mondo del football data: xG, performance atletiche, statistiche avanzate e molto altro.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-50 text-gray-900 leading-relaxed">
+    <!-- Navbar -->
+    <nav class="bg-white border-b px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-2xl font-black italic tracking-tighter text-blue-800">ANALISI<span class="text-gray-400">CALCIO</span>.pro</a>
+            <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-500 uppercase">
+                <a href="/dati-h24.html" class="hover:text-blue-700 transition-colors">Dati h24</a>
+                <a href="/modelli-xg.html" class="hover:text-blue-700 transition-colors">Modelli xG</a>
+                <a href="/performance.html" class="hover:text-blue-700 transition-colors">Performance</a>
+                <a href="/blog.html" class="text-blue-700 border-b-2 border-blue-700 pb-1">Blog</a>
+                <a href="https://www.betpron.it" class="bg-blue-700 text-white px-4 py-1.5 rounded-lg hover:bg-blue-800 transition-colors">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-white border-b py-16">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-blue-700 font-bold text-sm uppercase tracking-widest mb-3">Approfondimenti</div>
+            <h1 class="text-5xl font-extrabold mb-4">Blog</h1>
+            <p class="text-gray-500 text-xl max-w-2xl">Analisi, guide e riflessioni sul football data science. Capire i numeri per capire il calcio.</p>
+        </div>
+    </header>
+
+    <!-- Articoli -->
+    <main class="container mx-auto px-6 max-w-5xl py-16">
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Articolo 1 -->
+            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="bg-blue-700 h-2"></div>
+                <div class="p-8">
+                    <div class="text-xs text-blue-700 font-bold uppercase mb-3">Modelli xG · 18 aprile 2026</div>
+                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
+                        <a href="/blog/xg-spiegato.html" class="hover:text-blue-700 transition-colors">Cos'è l'xG e perché cambia il modo di leggere il calcio</a>
+                    </h2>
+                    <p class="text-gray-500 text-sm mb-6">Il modello Expected Goals ha rivoluzionato l'analisi calcistica. Spieghiamo come funziona, perché è superiore al semplice conteggio dei gol e come usarlo nelle analisi pre-partita.</p>
+                    <a href="/blog/xg-spiegato.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                </div>
+            </article>
+
+            <!-- Articolo 2 -->
+            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="bg-gray-800 h-2"></div>
+                <div class="p-8">
+                    <div class="text-xs text-gray-500 font-bold uppercase mb-3">Performance · 20 aprile 2026</div>
+                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
+                        <a href="/blog/calendario-fitto.html" class="hover:text-blue-700 transition-colors">Calendario fitto e stanchezza: come impatta sulle performance</a>
+                    </h2>
+                    <p class="text-gray-500 text-sm mb-6">Le squadre con meno di 72 ore di recupero tra una gara e l'altra mostrano un calo medio del 12% nei km percorsi ad alta intensità. Analisi dei dati delle ultime 3 stagioni di Serie A e Premier League.</p>
+                    <a href="/blog/calendario-fitto.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                </div>
+            </article>
+
+            <!-- Articolo 3 -->
+            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="bg-green-600 h-2"></div>
+                <div class="p-8">
+                    <div class="text-xs text-green-700 font-bold uppercase mb-3">Guida · 22 aprile 2026</div>
+                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
+                        <a href="/blog/come-leggere-statistiche.html" class="hover:text-blue-700 transition-colors">Come leggere le statistiche avanzate senza essere un data scientist</a>
+                    </h2>
+                    <p class="text-gray-500 text-sm mb-6">xG, PPDA, progressive passes, field tilt: un glossario pratico per orientarsi nel mondo del football analytics e iniziare ad usare i dati nelle proprie analisi quotidiane.</p>
+                    <a href="/blog/come-leggere-statistiche.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="py-12 bg-gray-900 text-gray-500 text-center text-xs">
+        © 2026 AnalisiCalcio.pro - Divisione Advanced Sports Data Science.
+        <br>Questo sito ha scopo puramente informativo e statistico. Non si offrono servizi di scommesse o gioco d'azzardo.
+    </footer>
+</body>
+</html>
