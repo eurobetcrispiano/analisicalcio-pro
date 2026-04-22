@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance | AnalisiCalcio.pro</title>
+    <meta name="description" content="Tracking atletico e analisi delle performance delle squadre di calcio. Identifica cali prestazionali e trend di forma con dati scientifici.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-50 text-gray-900 leading-relaxed">
+    <!-- Navbar -->
+    <nav class="bg-white border-b px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-2xl font-black italic tracking-tighter text-blue-800">ANALISI<span class="text-gray-400">CALCIO</span>.pro</a>
+            <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-500 uppercase">
+                <a href="/dati-h24.html" class="hover:text-blue-700 transition-colors">Dati h24</a>
+                <a href="/modelli-xg.html" class="hover:text-blue-700 transition-colors">Modelli xG</a>
+                <a href="/performance.html" class="text-blue-700 border-b-2 border-blue-700 pb-1">Performance</a>
+                <a href="https://www.betpron.it" class="bg-blue-700 text-white px-4 py-1.5 rounded-lg hover:bg-blue-800 transition-colors">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="bg-gradient-to-br from-blue-900 to-blue-700 text-white py-20">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <div class="text-blue-300 font-bold text-sm uppercase tracking-widest mb-4">03. Performance Analysis</div>
+            <h1 class="text-5xl font-extrabold mb-6 leading-tight">Tracking Atletico <br>& Analisi dei Trend</h1>
+            <p class="text-blue-100 text-xl max-w-2xl mx-auto">Monitoraggio del carico fisico delle squadre, identificazione dei cali prestazionali e analisi dei trend di forma nelle ultime 5, 10 e 20 giornate.</p>
+        </div>
+    </header>
+
+    <!-- Metriche fisiche -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-3xl font-extrabold text-center mb-4">Metriche di Performance Atletica</h2>
+            <p class="text-center text-gray-500 mb-14 max-w-2xl mx-auto">Aggreghiamo dati di tracking da fonti ufficiali per costruire un profilo fisico aggiornato di ogni squadra dei principali campionati.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="border rounded-2xl p-8 hover:border-blue-400 transition">
+                    <div class="flex gap-4 items-start">
+                        <div class="text-3xl">🏃</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Distanza Totale Percorsa</h3>
+                            <p class="text-gray-500 text-sm">Media km percorsi per partita e trend nelle ultime settimane. Un calo significativo spesso anticipa un calo di risultati.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border rounded-2xl p-8 hover:border-blue-400 transition">
+                    <div class="flex gap-4 items-start">
+                        <div class="text-3xl">⚡</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Sprint ad Alta Intensità</h3>
+                            <p class="text-gray-500 text-sm">Numero e frequenza di scatti sopra i 25 km/h. Indicatore chiave della freschezza atletica di un reparto.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border rounded-2xl p-8 hover:border-blue-400 transition">
+                    <div class="flex gap-4 items-start">
+                        <div class="text-3xl">📅</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Carico da Calendario</h3>
+                            <p class="text-gray-500 text-sm">Analisi dei giorni di recupero tra le partite e impatto diretto sulle performance fisiche e sul rendimento in campo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border rounded-2xl p-8 hover:border-blue-400 transition">
+                    <div class="flex gap-4 items-start">
+                        <div class="text-3xl">📊</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Forma nelle Ultime Gare</h3>
+                            <p class="text-gray-500 text-sm">Indice di forma composto da punti, xG prodotto e subito, rendimento difensivo nelle ultime 5 e 10 partite.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border rounded-2xl p-8 hover:border-blue-400 transition">
+                    <div class="flex gap-4 items-start">
+                        <div class="text-3xl">🎯</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Efficienza Offensiva</h3>
+                            <p class="text-gray-500 text-sm">Rapporto tra xG creato e gol segnati nelle ultime settimane: identifica le squadre sovra o sottoperformanti rispetto alla loro qualità reale.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border rounded-2xl p-8 hover:border-blue-400 transition">
+                    <div class="flex gap-4 items-start">
+                        <div class="text-3xl">🛡️</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Solidità Difensiva</h3>
+                            <p class="text-gray-500 text-sm">xG concesso per partita, percentuale di clean sheet e trend difensivo nelle ultime gare. Indicatore di stabilità del sistema tattico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Come si usa -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="text-3xl font-extrabold mb-6">Come Usare i Dati di Performance</h2>
+            <p class="text-gray-500 text-lg mb-14 max-w-2xl mx-auto">L'analisi della performance non è fine a sé stessa: serve a contestualizzare i numeri grezzi e a fare previsioni più accurate.</p>
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="bg-white rounded-2xl p-8 border shadow-sm">
+                    <div class="text-blue-700 font-black text-2xl mb-4">01</div>
+                    <h3 class="font-bold text-lg mb-2">Identifica il Calo Fisico</h3>
+                    <p class="text-gray-500 text-sm">Una squadra con alta distanza percorsa nelle ultime 3 gare ravvicinate è fisicamente a rischio, indipendentemente dalla classifica.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border shadow-sm">
+                    <div class="text-blue-700 font-black text-2xl mb-4">02</div>
+                    <h3 class="font-bold text-lg mb-2">Valuta il Contesto</h3>
+                    <p class="text-gray-500 text-sm">Incrociamo i dati atletici con il calendario, gli infortuni e i cambi tattici per dare un contesto reale ad ogni analisi.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border shadow-sm">
+                    <div class="text-blue-700 font-black text-2xl mb-4">03</div>
+                    <h3 class="font-bold text-lg mb-2">Proiezione sul Prossimo Match</h3>
+                    <p class="text-gray-500 text-sm">Il nostro sistema elabora un indice di "readiness" pre-partita per ogni squadra, disponibile sulla Dashboard professionale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-blue-800 text-white text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold mb-4">Analisi Performance su ogni squadra</h2>
+            <p class="text-blue-200 mb-8 text-lg">Tutti i dati atletici e i trend di forma sono disponibili sulla Dashboard professionale.</p>
+            <a href="https://www.betpron.it" class="inline-block bg-white text-blue-800 px-10 py-4 rounded-2xl font-bold text-lg hover:scale-105 transition-all shadow-xl">
+                Vai alla Dashboard →
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-gray-900 text-gray-500 text-center text-xs">
+        © 2026 AnalisiCalcio.pro - Divisione Advanced Sports Data Science.
+        <br>Questo sito ha scopo puramente informativo e statistico. Non si offrono servizi di scommesse o gioco d'azzardo.
+    </footer>
+</body>
+</html>
