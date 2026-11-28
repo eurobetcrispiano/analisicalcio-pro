@@ -144,6 +144,56 @@
         </section>
     </main>
 
+    <!-- Sezione Iscrizione Report Statistici (Google Ads Conforme) -->
+    <section class="py-12 bg-slate-900 text-white border-t border-slate-800">
+        <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+            <div class="bg-gradient-to-br from-slate-800 to-blue-950 border border-blue-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-3">
+                    Report Giornalieri
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mb-2 tracking-tight text-white">
+                    Ricevi i Report Statistici Giornalieri
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm mb-6 max-w-2xl mx-auto leading-relaxed">
+                    Inserisci la tua email per ricevere gli approfondimenti pre-partita e l'invito privato al canale aggiornamenti live.
+                </p>
+
+                <form data-report-subscribe-form class="max-w-xl mx-auto space-y-4 text-left">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input
+                            type="email"
+                            name="email"
+                            required
+                            placeholder="Inserisci il tuo indirizzo email..."
+                            class="flex-1 px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        />
+                        <button
+                            type="submit"
+                            class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg hover:shadow-blue-500/25 whitespace-nowrap cursor-pointer"
+                        >
+                            Accedi Gratuitamente →
+                        </button>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 pt-1">
+                        <input
+                            type="checkbox"
+                            id="privacy-check-dashboard"
+                            name="privacy"
+                            required
+                            class="mt-0.5 h-4 w-4 rounded border-slate-700 text-blue-600 focus:ring-blue-500 bg-slate-900 cursor-pointer"
+                        />
+                        <label for="privacy-check-dashboard" class="text-xs text-slate-400 cursor-pointer select-none leading-tight">
+                            Ho letto e accetto l'<a href="/privacy.html" target="_blank" class="text-blue-400 underline hover:text-blue-300">informativa sulla privacy</a> e acconsento a ricevere i report statistici e gli aggiornamenti via email. Cancellazione possibile in qualsiasi momento.
+                        </label>
+                    </div>
+
+                    <div data-subscribe-status class="hidden"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="py-12 bg-gray-900 text-gray-400 text-center text-xs mt-auto">
         <div class="container mx-auto px-6 space-y-4">
@@ -158,5 +208,6 @@
     </footer>
 
     <script src="/assets/dashboard.js"></script>
+    <script src="/assets/subscribe.js"></script>
 </body>
 </html>
