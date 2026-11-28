@@ -2,6 +2,7 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/myapp/?", "destination": "/myapp/index.html" }
+    { "source": "/myapp", "destination": "/myapp/index.html" },
+    { "source": "/myapp/", "destination": "/myapp/index.html" }
   ]
 }
