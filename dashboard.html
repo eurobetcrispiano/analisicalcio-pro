@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17190485135"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17190485135');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnalisiCalcio.it | Dashboard Statistiche Calcistiche Live</title>
+    <meta name="description" content="Dashboard statistica in tempo reale: partite, classifiche, stato di forma 5 gare, confronti H2H e statistiche giocatori.">
+    <link rel="canonical" href="https://analisicalcio.it/dashboard.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed min-h-screen flex flex-col">
+    <nav class="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3" aria-label="AnalisiCalcio.it home">
+                <img src="/assets/logo_analisi_calcio.png" alt="AnalisiCalcio.it" class="h-10 w-auto" />
+                <span class="text-2xl font-black italic tracking-tighter text-blue-800">AnalisiCalcio<span class="text-gray-400">.it</span></span>
+            </a>
+            <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-500 uppercase">
+                <a href="/dati-h24.html" class="hover:text-blue-700 transition-colors">Dati h24</a>
+                <a href="/modelli-xg.html" class="hover:text-blue-700 transition-colors">Modelli xG</a>
+                <a href="/performance.html" class="hover:text-blue-700 transition-colors">Performance</a>
+                <a href="/blog.html" class="hover:text-blue-700 transition-colors">Blog</a>
+                <a href="/dashboard.html" class="text-blue-700 border-b-2 border-blue-700 pb-1">Dashboard Live</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-white border-b border-slate-200 py-6">
+        <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <div class="mb-4">
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Dashboard Statistiche Live</h1>
+                <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Match center, classifiche, stato di forma 5 gare, confronti H2H e statistiche giocatori.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                <div class="lg:col-span-5">
+                    <label for="league-select" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Campionato</label>
+                    <select id="league-select" class="w-full bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold">
+                        <option value="135">🇮🇹 Serie A</option>
+                        <option value="136">🇮🇹 Serie B</option>
+                        <option value="39">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+                        <option value="140">🇪🇸 La Liga</option>
+                        <option value="78">🇩🇪 Bundesliga</option>
+                        <option value="61">🇫🇷 Ligue 1</option>
+                        <option value="2">🇪🇺 UEFA Champions League</option>
+                        <option value="3">🇪🇺 UEFA Europa League</option>
+                        <option value="848">🇪🇺 UEFA Conference League</option>
+                        <option value="94">🇵🇹 Liga Portugal</option>
+                        <option value="88">🇳🇱 Eredivisie</option>
+                        <option value="253">🇺🇸 MLS</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label for="season-select" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Stagione</label>
+                    <select id="season-select" class="w-full bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold">
+                        <option value="2026">2026 / 2027</option>
+                        <option value="2025">2025 / 2026</option>
+                        <option value="2024">2024 / 2025</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2 lg:col-span-4">
+                    <label for="team-search-input" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filtro Squadra</label>
+                    <input type="text" id="team-search-input" placeholder="Cerca squadra..." class="w-full bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm rounded-xl px-3 py-2" />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-white border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <div class="flex gap-2 py-3 overflow-x-auto text-xs font-bold uppercase tracking-wider">
+                <button type="button" id="tab-matches-btn" class="px-5 py-2.5 rounded-xl bg-blue-700 text-white shadow-xs">Partite & Match Center</button>
+                <button type="button" id="tab-standings-btn" class="px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100">Classifiche</button>
+                <button type="button" id="tab-players-btn" class="px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100">Statistiche Giocatori</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 sm:px-6 max-w-7xl py-8 flex-1">
+        <!-- TAB 1: Partite & Match Center -->
+        <section id="tab-content-matches">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="flex gap-2 text-xs font-bold">
+                    <button type="button" id="filter-matches-all" class="px-4 py-2 rounded-xl bg-blue-700 text-white">Tutte</button>
+                    <button type="button" id="filter-matches-scheduled" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">In Programma</button>
+                    <button type="button" id="filter-matches-finished" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Concluse</button>
+                </div>
+                <p class="text-xs text-slate-500">Seleziona una gara per consultare l'analisi dettagliata</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Colonna Lista Gare -->
+                <div class="lg:col-span-5">
+                    <div id="matches-list" class="max-h-[820px] overflow-y-auto pr-1"></div>
+                </div>
+                <!-- Colonna Dettaglio Match -->
+                <div class="lg:col-span-7">
+                    <div id="match-detail-panel" class="sticky top-24"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: Classifiche -->
+        <section id="tab-content-standings" class="hidden">
+            <div class="mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Classifica Ufficiale di Rendimento</h3>
+                <p class="text-xs text-slate-500">Punti, bilancio gare, reti e trend delle ultime 5 partite.</p>
+            </div>
+            <div id="standings-table-container"></div>
+        </section>
+
+        <!-- TAB 3: Statistiche Giocatori -->
+        <section id="tab-content-players" class="hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Rendimento Atleti</h3>
+                    <p class="text-xs text-slate-500">Classifiche marcatori, rifinitori e metriche individuali.</p>
+                </div>
+                <div class="w-full sm:w-64">
+                    <input type="text" id="player-search-input" placeholder="Cerca calciatore..." class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3 py-2 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-4 text-xs font-bold">
+                <button type="button" data-player-sort="goals" class="px-3.5 py-1.5 rounded-lg bg-blue-700 text-white">Gol</button>
+                <button type="button" data-player-sort="assists" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Assist</button>
+                <button type="button" data-player-sort="appearances" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Presenze</button>
+                <button type="button" data-player-sort="cards" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Cartellini</button>
+                <button type="button" data-player-sort="rating" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Media Voto</button>
+            </div>
+
+            <div id="players-table-container"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-900 text-gray-400 text-center text-xs mt-auto">
+        <div class="container mx-auto px-6 space-y-4">
+            <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-300">
+                <a href="/chi-siamo.html" class="hover:text-white transition-colors">Chi Siamo</a>
+                <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="/cookie.html" class="hover:text-white transition-colors">Cookie Policy</a>
+                <a href="/dashboard.html" class="hover:text-white transition-colors">Dashboard Live</a>
+            </div>
+            <p>© 2026 AnalisiCalcio.it — Portale editoriale indipendente di analisi tecnica, dati e statistiche calcistiche a scopo esclusivamente informativo.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/dashboard.js"></script>
+</body>
+</html>

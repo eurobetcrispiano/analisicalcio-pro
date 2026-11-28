@@ -64,6 +64,34 @@
             Esplora la Dashboard Statistiche
         </a>
     </header>
+    <!-- Preview Match Live Section -->
+    <section class="py-14 bg-slate-100 border-t border-slate-200">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+                <div>
+                    <div class="text-blue-700 font-bold text-xs uppercase tracking-widest mb-1">Live Feed</div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Match Center in Tempo Reale — Prossime Gare & Risultati</h2>
+                    <p class="text-slate-500 text-sm mt-1">Dati ufficiali, calendario e risultati aggiornati minuto per minuto.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" data-home-league="135" class="home-league-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-blue-700 text-white shadow-xs">Serie A</button>
+                    <button type="button" data-home-league="39" class="home-league-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-200">Premier League</button>
+                    <button type="button" data-home-league="2" class="home-league-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-700 hover:bg-slate-200">Champions League</button>
+                </div>
+            </div>
+
+            <div id="home-matches-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                <div class="col-span-full p-8 text-center text-slate-400 text-xs bg-white rounded-2xl border border-slate-200">Caricamento partite in corso...</div>
+            </div>
+
+            <div class="text-center">
+                <a href="/dashboard.html" class="inline-flex items-center gap-2 bg-blue-700 text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-800 transition-colors shadow-sm">
+                    Esplora Tutte le Statistiche in Dashboard →
+                </a>
+            </div>
+        </div>
+    </section>
+
 
     <!-- Content/SEO Section -->
     <section class="bg-white py-20 border-y">
@@ -130,5 +158,70 @@
             <p>© 2026 AnalisiCalcio.it — Portale editoriale indipendente di analisi tecnica, dati e statistiche calcistiche a scopo esclusivamente informativo.</p>
         </div>
     </footer>
+    <script>
+      (function() {
+        var currentLeague = '135';
+        var grid = document.getElementById('home-matches-grid');
+        var btns = document.querySelectorAll('.home-league-btn');
+
+        function loadHomeMatches(leagueId) {
+          if (!grid) return;
+          grid.innerHTML = '<div class="col-span-full p-8 text-center text-slate-400 text-sm"><div class="inline-block h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-r-transparent mb-2"></div><p>Aggiornamento dati...</p></div>';
+          fetch('/api/stats?type=matches&leagueId=' + leagueId)
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+              var matches = (data && data.matches) || [];
+              if (!matches.length) {
+                grid.innerHTML = '<div class="col-span-full p-6 text-center text-slate-400 text-xs bg-white rounded-2xl border">Nessuna gara disponibile al momento.</div>';
+                return;
+              }
+              var scheduled = matches.filter(function(m) { return m.status !== 'FINISHED' && m.status !== 'FT'; });
+              var finished = matches.filter(function(m) { return m.status === 'FINISHED' || m.status === 'FT'; });
+              var sample = scheduled.slice(0, 3).concat(finished.slice(0, 3)).slice(0, 6);
+
+              var html = sample.map(function(m) {
+                var isFin = m.status === 'FINISHED' || m.status === 'FT';
+                var isLive = m.status === 'LIVE' || m.status === 'IN_PLAY';
+                var badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">' + (m.matchTime ? m.matchTime.slice(11, 16) : 'Prossima') + '</span>';
+                if (isLive) badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-600 text-white animate-pulse">LIVE</span>';
+                else if (isFin) badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">FINALE</span>';
+
+                var score = (isFin || isLive) ? '<div class="text-right font-black text-slate-900 text-base">' + (m.homeGoals !== null ? m.homeGoals : '-') + ' - ' + (m.awayGoals !== null ? m.awayGoals : '-') + '</div>' : '<div class="text-right text-[11px] font-semibold text-blue-700">Pre-match</div>';
+
+                return '<div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-300 transition-all">' +
+                  '<div class="flex justify-between items-center mb-2.5">' + badge + '<span class="text-[10px] font-semibold text-slate-400">' + (m.league || 'Campionato') + '</span></div>' +
+                  '<div class="flex justify-between items-center gap-2">' +
+                    '<div class="space-y-1 flex-1 min-w-0"><div class="font-bold text-xs text-slate-900 truncate">' + (m.homeTeam || 'Casa') + '</div><div class="font-bold text-xs text-slate-900 truncate">' + (m.awayTeam || 'Trasferta') + '</div></div>' +
+                    score +
+                  '</div>' +
+                '</div>';
+              }).join('');
+              grid.innerHTML = html;
+            })
+            .catch(function() {
+              grid.innerHTML = '<div class="col-span-full p-6 text-center text-slate-400 text-xs bg-white rounded-2xl border">Dati temporaneamente non disponibili.</div>';
+            });
+        }
+
+        btns.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var l = btn.getAttribute('data-home-league');
+            if (l !== currentLeague) {
+              currentLeague = l;
+              btns.forEach(function(b) {
+                b.classList.remove('bg-blue-700', 'text-white');
+                b.classList.add('bg-white', 'text-slate-700');
+              });
+              btn.classList.add('bg-blue-700', 'text-white');
+              btn.classList.remove('bg-white', 'text-slate-700');
+              loadHomeMatches(l);
+            }
+          });
+        });
+
+        loadHomeMatches(currentLeague);
+      })();
+    </script>
+
 </body>
 </html>

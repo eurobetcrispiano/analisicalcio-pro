@@ -1,8 +1,7 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
-  "routes": [
-    { "src": "/myapp/?$", "dest": "/myapp/index.html" },
-    { "src": "/myapp/(.*)", "dest": "/myapp/$1" }
+  "rewrites": [
+    { "source": "/myapp/?", "destination": "/myapp/index.html" }
   ]
 }
