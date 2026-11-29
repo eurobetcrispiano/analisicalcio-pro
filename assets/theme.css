@@ -235,3 +235,174 @@ body {
   border-color: rgba(16, 185, 129, 0.45) !important;
 }
 
+
+
+/* ==========================================================================
+   Header / Sticky Navigation Bar - Clean White Bar Style
+   ========================================================================== */
+
+header.site-header,
+header.sticky,
+header[class*="sticky"],
+nav.sticky,
+nav[class*="sticky"],
+nav.site-navbar,
+nav.site-header {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Brand Name in Header: AnalisiCalcio in dark #0f172a, .it in #2563eb */
+nav[class*="sticky"] a[aria-label*="AnalisiCalcio"] > span,
+nav[class*="sticky"] a.group > span,
+header[class*="sticky"] a[aria-label*="AnalisiCalcio"] > span,
+header[class*="sticky"] a.group > span {
+  color: #0f172a !important;
+}
+
+nav[class*="sticky"] a[aria-label*="AnalisiCalcio"] > span > span,
+nav[class*="sticky"] a.group > span > span,
+header[class*="sticky"] a[aria-label*="AnalisiCalcio"] > span > span,
+header[class*="sticky"] a.group > span > span {
+  color: #2563eb !important;
+}
+
+/* Desktop Navigation Links */
+nav[class*="sticky"] .hidden.xl\:flex,
+header[class*="sticky"] .hidden.xl\:flex {
+  color: #334155 !important;
+}
+
+nav[class*="sticky"] .hidden.xl\:flex a:not([href*="dashboard"]),
+header[class*="sticky"] .hidden.xl\:flex a:not([href*="dashboard"]) {
+  color: #334155 !important;
+  font-weight: 600 !important;
+  transition: color 0.15s ease-in-out !important;
+}
+
+nav[class*="sticky"] .hidden.xl\:flex a:not([href*="dashboard"]):hover,
+header[class*="sticky"] .hidden.xl\:flex a:not([href*="dashboard"]):hover {
+  color: #2563eb !important;
+}
+
+/* Active Nav Links */
+nav[class*="sticky"] .hidden.xl\:flex a.border-b-2,
+header[class*="sticky"] .hidden.xl\:flex a.border-b-2 {
+  color: #2563eb !important;
+  border-bottom-color: #2563eb !important;
+}
+
+/* Desktop CTA Button: Centro Statistiche in blue #2563eb with white text */
+nav[class*="sticky"] .hidden.xl\:flex a[href*="dashboard"],
+header[class*="sticky"] .hidden.xl\:flex a[href*="dashboard"] {
+  background: #2563eb !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #1d4ed8 !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25) !important;
+}
+
+nav[class*="sticky"] .hidden.xl\:flex a[href*="dashboard"]:hover,
+header[class*="sticky"] .hidden.xl\:flex a[href*="dashboard"]:hover {
+  background: #1d4ed8 !important;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.35) !important;
+}
+
+nav[class*="sticky"] .hidden.xl\:flex a[href*="dashboard"] span:last-child,
+header[class*="sticky"] .hidden.xl\:flex a[href*="dashboard"] span:last-child {
+  color: #ffffff !important;
+}
+
+/* Mobile Hamburger Toggle Button */
+#mobile-menu-toggle {
+  background: #f1f5f9 !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.375rem !important;
+  padding: 0.375rem 0.625rem !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+#mobile-menu-toggle:hover {
+  background: #e2e8f0 !important;
+  background-color: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+}
+
+#mobile-menu-toggle .menu-label,
+#mobile-menu-toggle span.menu-label,
+#mobile-menu-toggle > span {
+  color: #0f172a !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+}
+
+/* Mobile Nav Dropdown */
+#mobile-nav {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#mobile-nav .flex-col {
+  color: #1e293b !important;
+}
+
+#mobile-nav a:not([href*="dashboard"]) {
+  color: #1e293b !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out !important;
+}
+
+#mobile-nav a:not([href*="dashboard"]):hover {
+  color: #2563eb !important;
+  background: #f8fafc !important;
+}
+
+#mobile-nav a:not([href*="dashboard"]) span:first-child {
+  color: inherit !important;
+}
+
+#mobile-nav a:not([href*="dashboard"]) span.font-mono,
+#mobile-nav a:not([href*="dashboard"]) span.text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+#mobile-nav a:not([href*="dashboard"]).text-emerald-400 {
+  color: #2563eb !important;
+  font-weight: 700 !important;
+}
+
+/* Mobile Nav CTA Button */
+#mobile-nav a[href*="dashboard"] {
+  background: #2563eb !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #1d4ed8 !important;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25) !important;
+}
+
+#mobile-nav a[href*="dashboard"]:hover {
+  background: #1d4ed8 !important;
+}
+
+#mobile-nav a[href*="dashboard"] span:last-child {
+  color: #ffffff !important;
+}
+
