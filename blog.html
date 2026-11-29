@@ -17,126 +17,186 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
     <style>body { font-family: 'Inter', sans-serif; }</style>
+    <link rel="stylesheet" href="/assets/theme.css">
 </head>
-<body class="bg-gray-50 text-gray-900 leading-relaxed">
+<body class="bg-[#0B1120] text-slate-100 leading-relaxed min-h-screen flex flex-col">
     <!-- Navbar -->
-    <nav class="bg-white border-b px-6 py-4 sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
-            <a href="/" class="flex items-center" aria-label="AnalisiCalcio.it home"><img src="/assets/logo_analisi_calcio.png" alt="AnalisiCalcio.it" class="h-10 w-auto" /><span class="sr-only">AnalisiCalcio.it</span></a>
-            <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-500 uppercase">
-                <a href="/dati-h24.html" class="hover:text-blue-700 transition-colors">Dati h24</a>
-                <a href="/modelli-xg.html" class="hover:text-blue-700 transition-colors">Modelli xG</a>
-                <a href="/performance.html" class="hover:text-blue-700 transition-colors">Performance</a>
-                <a href="/blog.html" class="text-blue-700 border-b-2 border-blue-700 pb-1">Blog</a>
-                <a href="/dashboard.html" class="bg-blue-700 text-white px-4 py-1.5 rounded-lg hover:bg-blue-800 transition-colors">Dashboard Live</a>
+        <!-- Navbar -->
+    <nav class="bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-50 transition-colors">
+        <div class="container mx-auto px-4 sm:px-6 flex justify-between items-center h-16 sm:h-20">
+            <a href="/" class="flex items-center gap-3 group" aria-label="AnalisiCalcio.it Home">
+                <img src="/assets/logo_analisi_calcio.png" alt="AnalisiCalcio.it Logo" class="h-9 sm:h-10 w-auto transition-transform group-hover:scale-105" />
+                <span class="text-xl sm:text-2xl font-black italic tracking-tighter text-white">AnalisiCalcio<span class="text-emerald-400 not-italic">.it</span></span>
+            </a>
+            <div class="hidden xl:flex items-center gap-6 text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-300">
+                <a href="/dati-h24.html" class="hover:text-emerald-400 transition-colors">Match Center H24</a>
+                <a href="/modelli-xg.html" class="hover:text-emerald-400 transition-colors">Indici xG & Forma</a>
+                <a href="/performance.html" class="hover:text-emerald-400 transition-colors">Metriche & Report</a>
+                <a href="/blog.html" class="text-emerald-400 font-bold border-b-2 border-emerald-400 pb-1">Approfondimenti</a>
+                <a href="/chi-siamo.html" class="hover:text-emerald-400 transition-colors">Chi Siamo</a>
+                <a href="/dashboard.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold px-4 py-2 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all border border-blue-400/30 text-xs ">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Centro Statistiche</span>
+                </a>
+            </div>
+            <button id="mobile-menu-toggle" type="button" class="xl:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Menu navigazione" aria-expanded="false">
+                <svg class="icon-menu-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg class="icon-menu-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div id="mobile-nav" class="hidden xl:hidden bg-slate-900/95 border-b border-slate-800 px-6 py-5 backdrop-blur-md">
+            <div class="flex flex-col gap-2 text-sm font-semibold tracking-wider uppercase text-slate-300">
+                <a href="/dati-h24.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Match Center H24</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/modelli-xg.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Indici xG & Forma</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/performance.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Metriche & Report</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/blog.html" class="text-emerald-400 font-bold py-2 flex items-center justify-between border-b border-slate-800/60"><span>Approfondimenti</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/chi-siamo.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Chi Siamo</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/dashboard.html" class="mt-3 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold px-4 py-3 rounded-xl shadow-lg shadow-blue-500/25 transition-all border border-blue-400/30 text-center">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Centro Statistiche</span>
+                </a>
             </div>
         </div>
     </nav>
 
     <!-- Header -->
-    <header class="bg-white border-b py-16">
-        <div class="container mx-auto px-6 max-w-5xl">
-            <div class="text-blue-700 font-bold text-sm uppercase tracking-widest mb-3">Approfondimenti</div>
-            <h1 class="text-5xl font-extrabold mb-4">Blog</h1>
-            <p class="text-gray-500 text-xl max-w-2xl">Analisi, guide e riflessioni sul football data science. Capire i numeri per capire il calcio.</p>
+        <header class="bg-gradient-to-b from-slate-900 via-[#0B1120] to-[#0B1120] border-b border-slate-800 py-16">
+        <div class="container mx-auto px-4 sm:px-6 max-w-5xl">
+            <div class="text-emerald-400 font-mono font-bold text-xs uppercase tracking-widest mb-3">Approfondimenti & Data Science</div>
+            <h1 class="text-3xl sm:text-5xl font-black mb-4 text-white tracking-tight">Blog AnalisiCalcio</h1>
+            <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">Analisi, guide e riflessioni sul football data science. Capire i numeri per comprendere a fondo le dinamiche del campo.</p>
         </div>
     </header>
 
     <!-- Articoli -->
-    <main class="container mx-auto px-6 max-w-5xl py-16">
+    <main class="container mx-auto px-4 sm:px-6 max-w-5xl py-14 flex-1">
         <div class="grid md:grid-cols-3 gap-8">
 
             <!-- Articolo 1 -->
-            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+            <article class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 hover:bg-slate-800/60 transition-all flex flex-col justify-between">
                 <div class="bg-blue-700 h-2"></div>
                 <div class="p-8">
                     <div class="text-xs text-blue-700 font-bold uppercase mb-3">Modelli xG</div>
-                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
-                        <a href="/blog/xg-spiegato.html" class="hover:text-blue-700 transition-colors">Cos'è l'xG e perché cambia il modo di leggere il calcio</a>
+                    <h2 class="text-lg font-bold text-white mb-3 leading-snug">
+                        <a href="/blog/xg-spiegato.html" class="hover:text-blue-400 transition-colors text-white">Cos'è l'xG e perché cambia il modo di leggere il calcio</a>
                     </h2>
-                    <p class="text-gray-500 text-sm mb-6">Il modello Expected Goals ha rivoluzionato l'analisi calcistica. Spieghiamo come funziona, perché è superiore al semplice conteggio dei gol e come usarlo nelle analisi pre-partita.</p>
-                    <a href="/blog/xg-spiegato.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">Il modello Expected Goals ha rivoluzionato l'analisi calcistica. Spieghiamo come funziona, perché è superiore al semplice conteggio dei gol e come usarlo nelle analisi pre-partita.</p>
+                    <a href="/blog/xg-spiegato.html" class="text-emerald-400 font-semibold text-xs sm:text-sm hover:text-emerald-300 flex items-center gap-1 font-mono">Leggi l'articolo →</a>
                 </div>
             </article>
 
             <!-- Articolo 2 -->
-            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+            <article class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 hover:bg-slate-800/60 transition-all flex flex-col justify-between">
                 <div class="bg-gray-800 h-2"></div>
                 <div class="p-8">
                     <div class="text-xs text-gray-500 font-bold uppercase mb-3">Performance</div>
-                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
-                        <a href="/blog/calendario-fitto.html" class="hover:text-blue-700 transition-colors">Calendario fitto e stanchezza: come impatta sulle performance</a>
+                    <h2 class="text-lg font-bold text-white mb-3 leading-snug">
+                        <a href="/blog/calendario-fitto.html" class="hover:text-blue-400 transition-colors text-white">Calendario fitto e stanchezza: come impatta sulle performance</a>
                     </h2>
-                    <p class="text-gray-500 text-sm mb-6">Le squadre con meno di 72 ore di recupero tra una gara e l'altra mostrano un calo medio del 12% nei km percorsi ad alta intensità. Analisi dei dati delle ultime 3 stagioni di Serie A e Premier League.</p>
-                    <a href="/blog/calendario-fitto.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">Le squadre con meno di 72 ore di recupero tra una gara e l'altra mostrano un calo medio del 12% nei km percorsi ad alta intensità. Analisi dei dati delle ultime 3 stagioni di Serie A e Premier League.</p>
+                    <a href="/blog/calendario-fitto.html" class="text-emerald-400 font-semibold text-xs sm:text-sm hover:text-emerald-300 flex items-center gap-1 font-mono">Leggi l'articolo →</a>
                 </div>
             </article>
 
             <!-- Articolo 3 -->
-            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+            <article class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 hover:bg-slate-800/60 transition-all flex flex-col justify-between">
                 <div class="bg-green-600 h-2"></div>
                 <div class="p-8">
                     <div class="text-xs text-green-700 font-bold uppercase mb-3">Guida</div>
-                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
-                        <a href="/blog/come-leggere-statistiche.html" class="hover:text-blue-700 transition-colors">Come leggere le statistiche avanzate senza essere un data scientist</a>
+                    <h2 class="text-lg font-bold text-white mb-3 leading-snug">
+                        <a href="/blog/come-leggere-statistiche.html" class="hover:text-blue-400 transition-colors text-white">Come leggere le statistiche avanzate senza essere un data scientist</a>
                     </h2>
-                    <p class="text-gray-500 text-sm mb-6">xG, PPDA, progressive passes, field tilt: un glossario pratico per orientarsi nel mondo del football analytics e iniziare ad usare i dati nelle proprie analisi quotidiane.</p>
-                    <a href="/blog/come-leggere-statistiche.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">xG, PPDA, progressive passes, field tilt: un glossario pratico per orientarsi nel mondo del football analytics e iniziare ad usare i dati nelle proprie analisi quotidiane.</p>
+                    <a href="/blog/come-leggere-statistiche.html" class="text-emerald-400 font-semibold text-xs sm:text-sm hover:text-emerald-300 flex items-center gap-1 font-mono">Leggi l'articolo →</a>
                 </div>
             </article>
 
             <!-- Articolo 4 -->
-            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+            <article class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 hover:bg-slate-800/60 transition-all flex flex-col justify-between">
                 <div class="bg-blue-900 h-2"></div>
                 <div class="p-8">
                     <div class="text-xs text-blue-900 font-bold uppercase mb-3">Dashboard</div>
-                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
-                        <a href="/blog/guida-dashboard-statistiche.html" class="hover:text-blue-700 transition-colors">Guida rapida alla Dashboard Statistiche: da dove iniziare</a>
+                    <h2 class="text-lg font-bold text-white mb-3 leading-snug">
+                        <a href="/blog/guida-dashboard-statistiche.html" class="hover:text-blue-400 transition-colors text-white">Guida rapida alla Dashboard Statistiche: da dove iniziare</a>
                     </h2>
-                    <p class="text-gray-500 text-sm mb-6">Una guida pratica per consultare la dashboard, filtrare campionati e leggere dati chiave come forma recente, H2H e statistiche avanzate dei giocatori.</p>
-                    <a href="/blog/guida-dashboard-statistiche.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">Una guida pratica per consultare la dashboard, filtrare campionati e leggere dati chiave come forma recente, H2H e statistiche avanzate dei giocatori.</p>
+                    <a href="/blog/guida-dashboard-statistiche.html" class="text-emerald-400 font-semibold text-xs sm:text-sm hover:text-emerald-300 flex items-center gap-1 font-mono">Leggi l'articolo →</a>
                 </div>
             </article>
 
             <!-- Articolo 5 -->
-            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+            <article class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 hover:bg-slate-800/60 transition-all flex flex-col justify-between">
                 <div class="bg-indigo-700 h-2"></div>
                 <div class="p-8">
                     <div class="text-xs text-indigo-700 font-bold uppercase mb-3">Workflow</div>
-                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
-                        <a href="/blog/workflow-analisi-pre-match.html" class="hover:text-blue-700 transition-colors">Il workflow di analisi pre-match in 15 minuti con le statistiche avanzate</a>
+                    <h2 class="text-lg font-bold text-white mb-3 leading-snug">
+                        <a href="/blog/workflow-analisi-pre-match.html" class="hover:text-blue-400 transition-colors text-white">Il workflow di analisi pre-match in 15 minuti con le statistiche avanzate</a>
                     </h2>
-                    <p class="text-gray-500 text-sm mb-6">Un processo operativo semplice per passare dai dati grezzi alla decisione analitica usando xG, forma recente, calendario e metriche di performance.</p>
-                    <a href="/blog/workflow-analisi-pre-match.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">Un processo operativo semplice per passare dai dati grezzi alla decisione analitica usando xG, forma recente, calendario e metriche di performance.</p>
+                    <a href="/blog/workflow-analisi-pre-match.html" class="text-emerald-400 font-semibold text-xs sm:text-sm hover:text-emerald-300 flex items-center gap-1 font-mono">Leggi l'articolo →</a>
                 </div>
             </article>
 
             <!-- Articolo 6 -->
-            <article class="bg-white rounded-2xl border overflow-hidden hover:shadow-lg transition-shadow">
+            <article class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 hover:bg-slate-800/60 transition-all flex flex-col justify-between">
                 <div class="bg-emerald-700 h-2"></div>
                 <div class="p-8">
                     <div class="text-xs text-emerald-700 font-bold uppercase mb-3">Live Data</div>
-                    <h2 class="text-xl font-extrabold mb-3 leading-snug">
-                        <a href="/blog/alert-live-statistiche.html" class="hover:text-blue-700 transition-colors">Alert live e statistiche in-match: come leggere i segnali in tempo reale</a>
+                    <h2 class="text-lg font-bold text-white mb-3 leading-snug">
+                        <a href="/blog/alert-live-statistiche.html" class="hover:text-blue-400 transition-colors text-white">Alert live e statistiche in-match: come leggere i segnali in tempo reale</a>
                     </h2>
-                    <p class="text-gray-500 text-sm mb-6">Come interpretare variazioni di ritmo, pressione offensiva, xG e cali fisici durante il match per ottenere un quadro oggettivo dell'andamento reale.</p>
-                    <a href="/blog/alert-live-statistiche.html" class="text-blue-700 font-bold text-sm hover:underline">Leggi l'articolo →</a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">Come interpretare variazioni di ritmo, pressione offensiva, xG e cali fisici durante il match per ottenere un quadro oggettivo dell'andamento reale.</p>
+                    <a href="/blog/alert-live-statistiche.html" class="text-emerald-400 font-semibold text-xs sm:text-sm hover:text-emerald-300 flex items-center gap-1 font-mono">Leggi l'articolo →</a>
                 </div>
             </article>
 
         </div>
     </main>
 
-    <footer class="py-12 bg-gray-900 text-gray-400 text-center text-xs">
-        <div class="container mx-auto px-6 space-y-4">
-            <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-300">
-                <a href="/chi-siamo.html" class="hover:text-white transition-colors">Chi Siamo</a>
-                <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="/cookie.html" class="hover:text-white transition-colors">Cookie Policy</a>
-                <a href="/dashboard.html" class="hover:text-white transition-colors">Dashboard Live</a>
+        <!-- Footer -->
+    <footer class="py-14 bg-[#0B1120] border-t border-slate-800 text-slate-400 text-xs mt-auto">
+        <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <img src="/assets/logo_analisi_calcio.png" alt="AnalisiCalcio.it" class="h-8 w-auto" />
+                        <span class="text-lg font-black italic tracking-tighter text-white">AnalisiCalcio<span class="text-emerald-400 not-italic">.it</span></span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+                        Football Data Intelligence & Sports Telemetry. Piattaforma indipendente di metriche avanzate, modelli xG e telemetria delle prestazioni sportive.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-mono text-emerald-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Sincronizzazione Dati 12 Tornei</span>
+                    </div>
+                </div>
+                <div class="md:col-span-4 space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 font-mono mb-2">Piattaforma & Telemetria</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/dati-h24.html" class="hover:text-white transition-colors">Match Center H24</a></li>
+                        <li><a href="/modelli-xg.html" class="hover:text-white transition-colors">Indici xG & Forma</a></li>
+                        <li><a href="/performance.html" class="hover:text-white transition-colors">Metriche & Report</a></li>
+                        <li><a href="/dashboard.html" class="hover:text-emerald-400 font-semibold transition-colors flex items-center gap-1.5">Centro Statistiche <span class="text-[10px] text-blue-400">→</span></a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-3 space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 font-mono mb-2">Editoriale & Legale</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/blog.html" class="hover:text-white transition-colors">Approfondimenti</a></li>
+                        <li><a href="/chi-siamo.html" class="hover:text-white transition-colors">Chi Siamo</a></li>
+                        <li><a href="/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="/cookie.html" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
             </div>
-            <p>© 2026 AnalisiCalcio.it — Portale editoriale indipendente di analisi tecnica, dati e statistiche calcistiche a scopo esclusivamente informativo.</p>
+            <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-[11px] text-slate-400">
+                <p>© 2026 AnalisiCalcio.it — Portale editoriale indipendente di analisi tecnica, dati e statistiche calcistiche a scopo esclusivamente informativo.</p>
+                <div class="flex items-center gap-4 text-slate-400">
+                    <span class="font-mono text-emerald-400/80">v2.4 Telemetry</span>
+                </div>
+            </div>
         </div>
     </footer>
+    <script src="/assets/nav.js"></script>
 </body>
 </html>

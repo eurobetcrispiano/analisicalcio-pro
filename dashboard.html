@@ -16,37 +16,111 @@
     <meta name="description" content="Dashboard statistica in tempo reale: partite, classifiche, stato di forma 5 gare, confronti H2H e statistiche giocatori.">
     <link rel="canonical" href="https://analisicalcio.it/dashboard.html">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', sans-serif; }</style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/theme.css">
 </head>
-<body class="bg-slate-50 text-slate-900 leading-relaxed min-h-screen flex flex-col">
-    <nav class="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
-            <a href="/" class="flex items-center gap-3" aria-label="AnalisiCalcio.it home">
-                <img src="/assets/logo_analisi_calcio.png" alt="AnalisiCalcio.it" class="h-10 w-auto" />
-                <span class="text-2xl font-black italic tracking-tighter text-blue-800">AnalisiCalcio<span class="text-gray-400">.it</span></span>
+<body class="bg-[#0B1120] text-slate-100 leading-relaxed min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-50 transition-colors">
+        <div class="container mx-auto px-4 sm:px-6 flex justify-between items-center h-16 sm:h-20">
+            <a href="/" class="flex items-center gap-3 group" aria-label="AnalisiCalcio.it Home">
+                <img src="/assets/logo_analisi_calcio.png" alt="AnalisiCalcio.it Logo" class="h-9 sm:h-10 w-auto transition-transform group-hover:scale-105" />
+                <span class="text-xl sm:text-2xl font-black italic tracking-tighter text-white">AnalisiCalcio<span class="text-emerald-400 not-italic">.it</span></span>
             </a>
-            <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-500 uppercase">
-                <a href="/dati-h24.html" class="hover:text-blue-700 transition-colors">Dati h24</a>
-                <a href="/modelli-xg.html" class="hover:text-blue-700 transition-colors">Modelli xG</a>
-                <a href="/performance.html" class="hover:text-blue-700 transition-colors">Performance</a>
-                <a href="/blog.html" class="hover:text-blue-700 transition-colors">Blog</a>
-                <a href="/dashboard.html" class="text-blue-700 border-b-2 border-blue-700 pb-1">Dashboard Live</a>
+            <div class="hidden xl:flex items-center gap-6 text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-300">
+                <a href="/dati-h24.html" class="hover:text-emerald-400 transition-colors">Match Center H24</a>
+                <a href="/modelli-xg.html" class="hover:text-emerald-400 transition-colors">Indici xG & Forma</a>
+                <a href="/performance.html" class="hover:text-emerald-400 transition-colors">Metriche & Report</a>
+                <a href="/blog.html" class="hover:text-emerald-400 transition-colors">Approfondimenti</a>
+                <a href="/chi-siamo.html" class="hover:text-emerald-400 transition-colors">Chi Siamo</a>
+                <a href="/dashboard.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold px-4 py-2 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all border border-blue-400/30 text-xs ring-2 ring-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Centro Statistiche</span>
+                </a>
+            </div>
+            <button id="mobile-menu-toggle" type="button" class="xl:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Menu navigazione" aria-expanded="false">
+                <svg class="icon-menu-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg class="icon-menu-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div id="mobile-nav" class="hidden xl:hidden bg-slate-900/95 border-b border-slate-800 px-6 py-5 backdrop-blur-md">
+            <div class="flex flex-col gap-2 text-sm font-semibold tracking-wider uppercase text-slate-300">
+                <a href="/dati-h24.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Match Center H24</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/modelli-xg.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Indici xG & Forma</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/performance.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Metriche & Report</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/blog.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Approfondimenti</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/chi-siamo.html" class="hover:text-emerald-400 transition-colors py-2 flex items-center justify-between border-b border-slate-800/60"><span>Chi Siamo</span><span class="text-xs text-slate-500 font-mono">→</span></a>
+                <a href="/dashboard.html" class="mt-3 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold px-4 py-3 rounded-xl shadow-lg shadow-blue-500/25 transition-all border border-blue-400/30 text-center">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Centro Statistiche</span>
+                </a>
             </div>
         </div>
     </nav>
 
-    <header class="bg-white border-b border-slate-200 py-6">
+    <!-- Header Telemetria (eliminato il vuoto bianco) -->
+    <header class="pt-6 pb-6 bg-[#0B1120] border-b border-slate-800/80">
         <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
-            <div class="mb-4">
-                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Dashboard Statistiche Live</h1>
-                <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Match center, classifiche, stato di forma 5 gare, confronti H2H e statistiche giocatori.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-6">
+                <!-- Colonna Sinistra -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-400 font-semibold mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>TELEMETRY WORKSTATION H24</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Centro Statistiche & Telemetria Live</h1>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1 max-w-2xl">
+                        Monitoraggio in tempo reale: match center, classifiche ufficiali, stato di forma 5 gare, confronti H2H e rendimento dettagliato degli atleti su 12 campionati.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mt-3">
+                        <a href="#newsletter-report" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 transition-colors">
+                            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>Ricevi Report Giornalieri</span>
+                        </a>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-xs text-slate-400 border border-slate-800 font-mono">
+                            <span class="text-emerald-400">●</span> 12 Campionati Sincronizzati
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Colonna Destra: 4 mini-card metriche di telemetria -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+                        <div class="flex justify-between items-center text-slate-400 mb-0.5">
+                            <span class="font-mono text-[11px] uppercase font-bold text-slate-300">xG Attesi</span>
+                            <span class="text-emerald-400 font-bold font-mono">1.84</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Qualità occasioni per match</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+                        <div class="flex justify-between items-center text-slate-400 mb-0.5">
+                            <span class="font-mono text-[11px] uppercase font-bold text-slate-300">Forma 5 Gare</span>
+                            <span class="text-blue-400 font-bold font-mono">Rolling</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Ponderata su avversari</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+                        <div class="flex justify-between items-center text-slate-400 mb-0.5">
+                            <span class="font-mono text-[11px] uppercase font-bold text-slate-300">Indisponibili</span>
+                            <span class="text-amber-400 font-bold font-mono">Live Sync</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Report infortuni & squalifiche</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+                        <div class="flex justify-between items-center text-slate-400 mb-0.5">
+                            <span class="font-mono text-[11px] uppercase font-bold text-slate-300">Classifiche</span>
+                            <span class="text-sky-400 font-bold font-mono">H24</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Punti, forma e differenza reti</div>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <!-- Controlli Filtro: Campionato, Stagione, Squadra -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
                 <div class="lg:col-span-5">
-                    <label for="league-select" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Campionato</label>
-                    <select id="league-select" class="w-full bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold">
+                    <label for="league-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-mono">Campionato</label>
+                    <select id="league-select" class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="135">🇮🇹 Serie A</option>
                         <option value="136">🇮🇹 Serie B</option>
                         <option value="39">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
@@ -62,41 +136,41 @@
                     </select>
                 </div>
                 <div class="lg:col-span-3">
-                    <label for="season-select" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Stagione</label>
-                    <select id="season-select" class="w-full bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold">
+                    <label for="season-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-mono">Stagione</label>
+                    <select id="season-select" class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="2026">2026 / 2027</option>
                         <option value="2025">2025 / 2026</option>
                         <option value="2024">2024 / 2025</option>
                     </select>
                 </div>
                 <div class="sm:col-span-2 lg:col-span-4">
-                    <label for="team-search-input" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filtro Squadra</label>
-                    <input type="text" id="team-search-input" placeholder="Cerca squadra..." class="w-full bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm rounded-xl px-3 py-2" />
+                    <label for="team-search-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-mono">Filtro Squadra</label>
+                    <input type="text" id="team-search-input" placeholder="Cerca squadra..." class="w-full bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 text-xs sm:text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="bg-white border-b border-slate-200">
+    <div class="bg-[#0B1120] border-b border-slate-800">
         <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div class="flex gap-2 py-3 overflow-x-auto text-xs font-bold uppercase tracking-wider">
-                <button type="button" id="tab-matches-btn" class="px-5 py-2.5 rounded-xl bg-blue-700 text-white shadow-xs">Partite & Match Center</button>
-                <button type="button" id="tab-standings-btn" class="px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100">Classifiche</button>
-                <button type="button" id="tab-players-btn" class="px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100">Statistiche Giocatori</button>
+                <button type="button" id="tab-matches-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-500/20 border border-blue-400/30">Partite & Match Center</button>
+                <button type="button" id="tab-standings-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">Classifiche</button>
+                <button type="button" id="tab-players-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">Statistiche Giocatori</button>
             </div>
         </div>
     </div>
 
-    <main class="container mx-auto px-4 sm:px-6 max-w-7xl py-8 flex-1">
+    <main class="container mx-auto px-4 sm:px-6 max-w-7xl py-8 flex-1 telemetry-dashboard">
         <!-- TAB 1: Partite & Match Center -->
         <section id="tab-content-matches">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div class="flex gap-2 text-xs font-bold">
-                    <button type="button" id="filter-matches-all" class="px-4 py-2 rounded-xl bg-blue-700 text-white">Tutte</button>
-                    <button type="button" id="filter-matches-scheduled" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">In Programma</button>
-                    <button type="button" id="filter-matches-finished" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Concluse</button>
+                    <button type="button" id="filter-matches-all" class="px-4 py-2 rounded-xl bg-blue-600 text-white shadow-sm border border-blue-400/30">Tutte</button>
+                    <button type="button" id="filter-matches-scheduled" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">In Programma</button>
+                    <button type="button" id="filter-matches-finished" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">Concluse</button>
                 </div>
-                <p class="text-xs text-slate-500">Seleziona una gara per consultare l'analisi dettagliata</p>
+                <p class="text-xs text-slate-400 font-mono">Seleziona una gara per consultare l'analisi dettagliata</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -114,8 +188,8 @@
         <!-- TAB 2: Classifiche -->
         <section id="tab-content-standings" class="hidden">
             <div class="mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Classifica Ufficiale di Rendimento</h3>
-                <p class="text-xs text-slate-500">Punti, bilancio gare, reti e trend delle ultime 5 partite.</p>
+                <h3 class="text-lg font-bold text-white">Classifica Ufficiale di Rendimento</h3>
+                <p class="text-xs text-slate-400">Punti, bilancio gare, reti e trend delle ultime 5 partite.</p>
             </div>
             <div id="standings-table-container"></div>
         </section>
@@ -124,31 +198,31 @@
         <section id="tab-content-players" class="hidden">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900">Rendimento Atleti</h3>
-                    <p class="text-xs text-slate-500">Classifiche marcatori, rifinitori e metriche individuali.</p>
+                    <h3 class="text-lg font-bold text-white">Rendimento Atleti</h3>
+                    <p class="text-xs text-slate-400">Classifiche marcatori, rifinitori e metriche individuali.</p>
                 </div>
                 <div class="w-full sm:w-64">
-                    <input type="text" id="player-search-input" placeholder="Cerca calciatore..." class="w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-xl px-3 py-2 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                    <input type="text" id="player-search-input" placeholder="Cerca calciatore..." class="w-full bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
             </div>
 
             <div class="flex flex-wrap gap-2 mb-4 text-xs font-bold">
-                <button type="button" data-player-sort="goals" class="px-3.5 py-1.5 rounded-lg bg-blue-700 text-white">Gol</button>
-                <button type="button" data-player-sort="assists" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Assist</button>
-                <button type="button" data-player-sort="appearances" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Presenze</button>
-                <button type="button" data-player-sort="cards" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Cartellini</button>
-                <button type="button" data-player-sort="rating" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Media Voto</button>
+                <button type="button" data-player-sort="goals" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white shadow-sm border border-blue-400/30">Gol</button>
+                <button type="button" data-player-sort="assists" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">Assist</button>
+                <button type="button" data-player-sort="appearances" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">Presenze</button>
+                <button type="button" data-player-sort="cards" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">Cartellini</button>
+                <button type="button" data-player-sort="rating" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">Media Voto</button>
             </div>
 
             <div id="players-table-container"></div>
         </section>
     </main>
 
-    <!-- Sezione Iscrizione Report Statistici (Google Ads Conforme) -->
-    <section class="py-12 bg-slate-900 text-white border-t border-slate-800">
+    <!-- Sezione Iscrizione Report Statistici -->
+    <section id="newsletter-report" class="py-12 bg-[#0B1120] text-white border-t border-slate-800">
         <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
-            <div class="bg-gradient-to-br from-slate-800 to-blue-950 border border-blue-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
-                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-3">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/70 border border-blue-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl text-center relative overflow-hidden">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-3 font-mono">
                     Report Giornalieri
                 </span>
                 <h2 class="text-xl sm:text-2xl font-extrabold mb-2 tracking-tight text-white">
@@ -165,11 +239,11 @@
                             name="email"
                             required
                             placeholder="Inserisci il tuo indirizzo email..."
-                            class="flex-1 px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                            class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-inner"
                         />
                         <button
                             type="submit"
-                            class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg hover:shadow-blue-500/25 whitespace-nowrap cursor-pointer"
+                            class="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg hover:shadow-blue-500/25 whitespace-nowrap cursor-pointer border border-blue-400/30"
                         >
                             Accedi Gratuitamente →
                         </button>
@@ -181,7 +255,7 @@
                             id="privacy-check-dashboard"
                             name="privacy"
                             required
-                            class="mt-0.5 h-4 w-4 rounded border-slate-700 text-blue-600 focus:ring-blue-500 bg-slate-900 cursor-pointer"
+                            class="mt-0.5 h-4 w-4 rounded border-slate-700 text-blue-600 focus:ring-blue-500 bg-slate-950 cursor-pointer"
                         />
                         <label for="privacy-check-dashboard" class="text-xs text-slate-400 cursor-pointer select-none leading-tight">
                             Ho letto e accetto l'<a href="/privacy.html" target="_blank" class="text-blue-400 underline hover:text-blue-300">informativa sulla privacy</a> e acconsento a ricevere i report statistici e gli aggiornamenti via email. Cancellazione possibile in qualsiasi momento.
@@ -195,19 +269,52 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 bg-gray-900 text-gray-400 text-center text-xs mt-auto">
-        <div class="container mx-auto px-6 space-y-4">
-            <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-300">
-                <a href="/chi-siamo.html" class="hover:text-white transition-colors">Chi Siamo</a>
-                <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="/cookie.html" class="hover:text-white transition-colors">Cookie Policy</a>
-                <a href="/dashboard.html" class="hover:text-white transition-colors">Dashboard Live</a>
+    <footer class="py-14 bg-[#0B1120] border-t border-slate-800 text-slate-400 text-xs mt-auto">
+        <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <img src="/assets/logo_analisi_calcio.png" alt="AnalisiCalcio.it" class="h-8 w-auto" />
+                        <span class="text-lg font-black italic tracking-tighter text-white">AnalisiCalcio<span class="text-emerald-400 not-italic">.it</span></span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+                        Football Data Intelligence & Sports Telemetry. Piattaforma indipendente di metriche avanzate, modelli xG e telemetria delle prestazioni sportive.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-mono text-emerald-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Sincronizzazione Dati 12 Tornei</span>
+                    </div>
+                </div>
+                <div class="md:col-span-4 space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 font-mono mb-2">Piattaforma & Telemetria</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/dati-h24.html" class="hover:text-white transition-colors">Match Center H24</a></li>
+                        <li><a href="/modelli-xg.html" class="hover:text-white transition-colors">Indici xG & Forma</a></li>
+                        <li><a href="/performance.html" class="hover:text-white transition-colors">Metriche & Report</a></li>
+                        <li><a href="/dashboard.html" class="hover:text-emerald-400 font-semibold transition-colors flex items-center gap-1.5">Centro Statistiche <span class="text-[10px] text-blue-400">→</span></a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-3 space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 font-mono mb-2">Editoriale & Legale</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/blog.html" class="hover:text-white transition-colors">Approfondimenti</a></li>
+                        <li><a href="/chi-siamo.html" class="hover:text-white transition-colors">Chi Siamo</a></li>
+                        <li><a href="/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="/cookie.html" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
             </div>
-            <p>© 2026 AnalisiCalcio.it — Portale editoriale indipendente di analisi tecnica, dati e statistiche calcistiche a scopo esclusivamente informativo.</p>
+            <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-[11px] text-slate-400">
+                <p>© 2026 AnalisiCalcio.it — Portale editoriale indipendente di analisi tecnica, dati e statistiche calcistiche a scopo esclusivamente informativo.</p>
+                <div class="flex items-center gap-4 text-slate-400">
+                    <span class="font-mono text-emerald-400/80">v2.4 Telemetry</span>
+                </div>
+            </div>
         </div>
     </footer>
 
     <script src="/assets/dashboard.js"></script>
     <script src="/assets/subscribe.js"></script>
+    <script src="/assets/nav.js"></script>
 </body>
 </html>
